@@ -1,0 +1,25 @@
+# Render.com blueprint for Clipwright.
+#
+# Notes:
+#  - This service SHELLS OUT to ffmpeg/ffprobe, so it must run from the
+#    Dockerfile (which installs ffmpeg) -- not a plain Node environment.
+#  - Video rendering is CPU- and disk-heavy. Give it a plan with enough CPU and
+#    a persistent disk large enough for uploads + rendered shorts. The free tier
+#    is not suitable for real videos.
+services:
+  - type: web
+    name: clipwright
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: standard # bump to a larger plan for longer / higher-res videos
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false # set in the dashboard; unset => MOCK MODE (app still works)
+      - key: PORT
+        value: 8787
+      - key: WORK_DIR
+        value: /data/work
+    disk:
+      name: clipwright-work
+      mountPath: /data/work
+      sizeGB: 20 # holds uploads, temp files, and rendered shorts

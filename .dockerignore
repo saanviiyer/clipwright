@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-server
+work
+uploads
+output
+.git
+.env
+*.log
+.DS_Store

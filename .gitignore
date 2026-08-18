@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-server/
+work/
+uploads/
+output/
+*.log
+.env
+.DS_Store
