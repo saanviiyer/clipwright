@@ -86,7 +86,7 @@ export default function App() {
       setMockAI(res.mock);
       setClips(res.suggestions.map(suggestionToClip));
       if (res.suggestions.length === 0) {
-        setNote(res.note || "No suggestions returned — add a clip manually below.");
+        setNote(res.note || "No suggestions returned, add a clip manually below.");
       }
     } catch (e) {
       setError((e as Error).message);
@@ -147,7 +147,7 @@ export default function App() {
         <h1 className="text-2xl font-bold tracking-tight">Clipwright</h1>
         <p className="text-sm text-slate-400">
           Turn your own longform video into 9:16 shorts with burned-in captions.
-          For content you own or have the rights to. Exports only — never posts
+          For content you own or have the rights to. Exports only, never posts
           anywhere for you.
         </p>
       </header>
@@ -164,7 +164,7 @@ export default function App() {
         <section className="mt-6 rounded-xl border border-slate-700 bg-slate-900/60 p-6">
           <h2 className="mb-1 text-lg font-semibold">2. Analyze the transcript</h2>
           <p className="mb-3 text-sm text-slate-400">
-            {upload.video.name} — {upload.video.width}×{upload.video.height},{" "}
+            {upload.video.name}, {upload.video.width}×{upload.video.height},{" "}
             {duration.toFixed(1)}s, audio: {upload.video.hasAudio ? "yes" : "no"}.
             Transcript lines: {upload.cueCount}.
           </p>
@@ -188,7 +188,7 @@ export default function App() {
             </button>
             {clips.length > 0 && mockAI && (
               <span className="self-center text-xs text-slate-500">
-                (suggestions from the offline mock — set ANTHROPIC_API_KEY for Claude)
+                (suggestions from the offline mock, set ANTHROPIC_API_KEY for Claude)
               </span>
             )}
           </div>
@@ -222,7 +222,7 @@ export default function App() {
             ))}
             {clips.length === 0 && (
               <p className="text-sm text-slate-500">
-                No clips yet — suggest some above, or add one manually.
+                No clips yet, suggest some above, or add one manually.
               </p>
             )}
           </div>
@@ -242,7 +242,7 @@ export default function App() {
             <span>
               I confirm I own this video or have the rights to use it, and that I
               am creating clips of my own content. Clipwright exports shorts for me
-              to download and post myself — it does not post anywhere on my behalf.
+              to download and post myself, it does not post anywhere on my behalf.
             </span>
           </label>
           <button
@@ -297,7 +297,7 @@ export default function App() {
       )}
 
       <footer className="mt-10 border-t border-slate-800 pt-4 text-xs text-slate-600">
-        Clipwright — own-content only, export-only. No downloading from other
+        Clipwright, own-content only, export-only. No downloading from other
         sites, no auto-posting.
       </footer>
     </div>

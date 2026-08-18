@@ -32,7 +32,7 @@ export default function Upload({ busy, onSubmit }: Props) {
 
         <label className="block">
           <span className="mb-1 block text-sm font-medium text-slate-300">
-            Subtitles (.srt / .vtt) — optional
+            Subtitles (.srt / .vtt), optional
           </span>
           <input
             type="file"
